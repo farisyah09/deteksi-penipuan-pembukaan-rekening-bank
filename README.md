@@ -16,7 +16,20 @@ HistGradientBoostingClassifier (kategorik dan NaN native, early stopping). Data 
 Temporal: **latih = month 0-2, validasi = month 3.** Model dipakai untuk pengajuan masa depan dan pola penipuan bergeser antar bulan; split acak mencampur bulan yang sama sehingga skor terlalu optimis. Satu baris = satu pengajuan, tidak ada baris ganda lintas split.
 
 ## Skor di data validasi (month 3)
-- **TPR pada FPR 5%: `___`**
-- ROC-AUC: `___`
+- **TPR pada FPR 5%: `0.5560`**
+- ROC-AUC: `0.9123`
 
 (isi dari output notebook; threshold FPR 5% tersimpan di meta)
+
+## API & Docker Deployment (FastAPI + Swagger OpenAPI)
+
+Spesifikasi lengkap tersedia di [API_SPEC.md](API_SPEC.md).
+
+- **Jalankan via Docker Compose**:
+  ```bash
+  docker compose up -d --build
+  ```
+- **Swagger UI (OpenAPI)**: `http://149.41.193.101:8000/docs` (atau `http://localhost:8000/docs`)
+- **OpenAPI JSON**: `http://149.41.193.101:8000/openapi.json`
+- **Healthcheck**: `GET /health`
+- **Endpoint Inferensi**: `POST /predict` (wajib header `x-api-key`, default di `docker-compose.yml`: `fraud-case-a-secret-key-2026`, dapat diubah via `.env` / environment variable `API_KEY`).

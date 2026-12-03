@@ -1,0 +1,14 @@
+services:
+  fraud-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud-detection-case-a
+    ports:
+      - "0.0.0.0:8000:8000"
+    environment:
+      - API_KEY=${API_KEY:-fraud-case-a-secret-key-2026}
+      - MODEL_NAME=${MODEL_NAME:-fraud-hgb}
+      - MODEL_PATH=/app/models/fraud_model.joblib
+      - META_PATH=/app/models/fraud_model_meta.json
+    restart: unless-stopped
